@@ -1,8 +1,7 @@
 import { withPayload } from '@payloadcms/next/withPayload';
 import {
     HOME_ROUTE,
-    MEDIA_ORIGIN,
-    MEDIA_PREFIX,
+    MEDIA_FILE_PATH,
 } from './src/constants/application.constants';
 import { LEGACY_TAB_QUERY_PARAM, TABS } from './src/config/tabs';
 
@@ -10,7 +9,7 @@ import type { NextConfig } from 'next';
 import type { Tab } from './src/config/tabs';
 
 const ONE_YEAR_SECONDS = 31536000;
-const MEDIA_URL_PATTERN = new URL(`${MEDIA_ORIGIN}/${MEDIA_PREFIX}/**`);
+const MEDIA_FILE_PATHNAME = `${MEDIA_FILE_PATH}/**`;
 const STATIC_IMAGE_PATHNAME = '/images/**';
 const NO_SEARCH = '';
 const ALL_ROUTES = '/:path*';
@@ -40,11 +39,13 @@ const nextConfig: NextConfig = {
     },
     images: {
         minimumCacheTTL: ONE_YEAR_SECONDS,
-        remotePatterns: [MEDIA_URL_PATTERN],
         localPatterns: [
             {
                 pathname: STATIC_IMAGE_PATHNAME,
                 search: NO_SEARCH,
+            },
+            {
+                pathname: MEDIA_FILE_PATHNAME,
             },
         ],
     },
