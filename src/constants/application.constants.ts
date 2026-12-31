@@ -6,7 +6,7 @@ export const WWW_SITE_URL = 'https://www.jordanboesch.com';
 
 export const MEDIA_PREFIX = 'blog-assets';
 
-export const MEDIA_ORIGIN = 'https://media.jordanboesch.com';
+export const MEDIA_FILE_PATH = '/api/media/file';
 
 export const SITE_AUTHOR = 'Jordan Boesch';
 
